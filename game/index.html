@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-title">🏮 TWIN LANTERNS</div>
+      <div class="brand-sub" id="sceneLabel">Lantern Market</div>
+    </div>
+    <div class="hud-box" id="foundBox">
+      <div class="hud-big" id="foundCount">Found 0 / 7</div>
+      <div class="hud-small" id="remainCount">7 still hiding</div>
+    </div>
+    <div class="hud-box timer-box">
+      <div class="hud-big"><span id="timeText">2:30</span></div>
+      <div class="timer-track"><div id="timerFill"></div></div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-big" id="scoreText">0</div>
+      <div class="hud-small" id="streakText">score</div>
+    </div>
+    <div class="hud-buttons">
+      <button id="hintBtn" type="button">💡 Hint <span id="hintCount">×3</span></button>
+      <button id="pauseBtn" type="button">⏸ Pause</button>
+      <button id="restartBtn" type="button">↺ Restart</button>
+      <button id="menuBtn" type="button">☰ Scenes</button>
+      <button id="soundBtn" type="button">🔊 Sound</button>
+    </div>
+  </header>
+
+  <main id="panels">
+    <figure class="panel" id="panelA">
+      <figcaption><span class="tag tag-a">ORIGINAL</span><span class="panel-note">click a difference</span></figcaption>
+      <canvas id="canvasA" width="600" height="520"></canvas>
+    </figure>
+    <figure class="panel" id="panelB">
+      <figcaption><span class="tag tag-b">ALTERED</span><span class="panel-note">…or click it here</span></figcaption>
+      <canvas id="canvasB" width="600" height="520"></canvas>
+    </figure>
+  </main>
+
+  <footer id="footer">
+    <div id="foundList" aria-live="polite"></div>
+    <div id="controlsHint">Mouse / touch: click either picture &nbsp;·&nbsp; Arrows or WASD: move reticle &nbsp;·&nbsp; Enter: mark &nbsp;·&nbsp; Tab: switch panel &nbsp;·&nbsp; H: hint &nbsp;·&nbsp; P: pause &nbsp;·&nbsp; Wrong guess: −5s</div>
+  </footer>
+
+  <div id="toast" hidden></div>
+
+  <section id="menuOverlay" class="overlay" hidden>
+    <div class="menu-card">
+      <h1>🏮 Twin Lanterns</h1>
+      <p class="menu-tag">A night-market spot-the-difference hunt. Two pictures, a handful of quiet changes —
+      find them all before the lanterns burn down. Wrong guesses cost 5 seconds.</p>
+      <div id="sceneGrid"></div>
+      <p class="menu-foot">Keys 1–6 pick a scene · hover a picture for the magnifier lens · hints cost 150 points</p>
+    </div>
+  </section>
+
+  <section id="endOverlay" class="overlay" hidden>
+    <div class="end-card">
+      <h2 id="endTitle">Scene complete!</h2>
+      <div id="endStars">★★★</div>
+      <p id="endStats"></p>
+      <div id="endFound"></div>
+      <div class="end-buttons">
+        <button id="nextBtn" type="button">Next scene →</button>
+        <button id="replayBtn" type="button">↺ Replay</button>
+        <button id="endMenuBtn" type="button">☰ Scenes</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pauseOverlay" class="overlay" hidden>
+    <div class="end-card">
+      <h2>⏸ Paused</h2>
+      <p>The lanterns wait for you.</p>
+      <div class="end-buttons">
+        <button id="resumeBtn" type="button">▶ Resume</button>
+        <button id="pauseMenuBtn" type="button">☰ Scenes</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
