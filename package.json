@@ -1,0 +1,1 @@
+{"description":"Twin Lanterns — a night-market spot-the-difference hunt across six hand-painted scenes.","license":"MIT","name":"twin-lanterns-spot-the-difference","private":true,"scripts":{"build":"node main.ts","serve":"node serve.ts"},"type":"module","version":"1.0.0"}
